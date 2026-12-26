@@ -1,0 +1,198 @@
+}
+,scrollToBottom:function(){
+var t=this,e=arguments.length>0&&void 0!==arguments[0]&&arguments[0];
+this.isMoreArrow=!!e,clearTimeout(L),this.scrollIntoView="",L=setTimeout((function(){
+t.scrollIntoView=e?"bottom":"top",clearTimeout(L)}
+),300)}
+,checkMissNum:function(){
+var e=this;
+return w(y().m((function n(){
+var i,a,o,r,c;
+return y().w((function(n){
+for(;
+;
+)switch(n.n){
+case 0:if(e.startTime){
+n.n=1;
+break}
+return n.a(2);
+case 1:if(!e.capture_type2||3!=e.areaCode&&2!=e.areaCode){
+n.n=4;
+break}
+if(!(1e3*e.distance>=1200)){
+n.n=3;
+break}
+if(e.missFlag){
+n.n=3;
+break}
+return n.n=2,e.handleClickIcon("ZHUAPAI",!1);
+case 2:i=n.v,e.missFlag=!0,a=i.data,(void 0===a?[]:a).length||(e.pauseRun(),t.showModal({
+title:"检测到您长时间没有抓拍记录，此次跑步记录无效",showCancel:!1,success:function(){
+t.removeStorageSync("miss_dis"),e.missFlag=!1,e.wxInfo.push("长时间没抓拍 ".concat((0,s.default)(Date.now()).format("HH:mm:ss"))),e.stopRun()}
+}
+));
+case 3:n.n=10;
+break;
+case 4:if(0==e.miss_num||1!==e.is_capture_zone||3!=e.areaCode&&2!=e.areaCode){
+n.n=10;
+break}
+if(o=t.getStorageSync("miss_dis"),!((r=t.getStorageSync("miss_max")||0)>=e.miss_num&&r&&o&&e.distance>=1*o)){
+n.n=10;
+break}
+if(e.handleClickIcon("ZHUAPAI",!1),!(r-e.miss_num<1)){
+n.n=9;
+break}
+c=o,n.n=.4===c?5:.8===c?6:1.2===c?7:8;
+break;
+case 5:return t.setStorageSync("miss_dis",.8),n.a(3,8);
+case 6:return t.setStorageSync("miss_dis",1.2),n.a(3,8);
+case 7:return e.missFlag||(e.missFlag=!0,e.pauseRun(),t.showModal({
+title:"检测到您长时间没有抓拍记录，此次跑步记录无效",showCancel:!1,success:function(){
+t.removeStorageSync("miss_dis"),e.missFlag=!1,e.wxInfo.push("长时间没抓拍 ".concat(r,"  ").concat(e.miss_num,"  ").concat((0,s.default)(Date.now()).format("HH:mm:ss"))),e.stopRun()}
+}
+)),n.a(3,8);
+case 8:n.n=10;
+break;
+case 9:t.removeStorageSync("miss_dis");
+case 10:return n.a(2)}
+}
+),n)}
+)))()}
+,updateSetLocation:function(t){
+var e=this;
+return w(y().m((function n(){
+var i,a,o,s,c,u,l,f,d,p,h,m,g,v,k,w,S;
+return y().w((function(n){
+for(;
+;
+)switch(n.n){
+case 0:if(i=(new Date).getTime(),a=e.point,o=a.latitude,s=a.longitude,c=t.latitude,u=t.longitude,o!=c||s!=u){
+n.n=1;
+break}
+return n.a(2);
+case 1:if(l=0,f=0,d=0,e.points.length&&(p=e.points[e.points.length-1],h=p[6]?p[6].split(" ")[0]:null,l=parseInt((i-h)/1e3),d=(0,r.calcDistance)(p[0],p[1],c,u),f="number"==typeof(m=d/l)?Number(m.toFixed(2)):m),g=!0,e.isLimitRange&&e.runZoneLatlngs.length&&(g=(0,r.isInsidePolygon)(u,c,e.runZoneLatlngs,e.is_limit_range?e.run_zone_latlng_invalid:[])),e.points.length&&!(f<=6&&d)){
+n.n=3;
+break}
+return n.n=2,e.getRegion();
+case 2:v=n.v,k="fix"==v||(0,r.checkOutRegion)(t,v.southwest,v.northeast),w=e.isRuning,S=null,e.isFreeType||(d>150&&(S=!0,w=!1),g||(S=!0)),d=e.restartLimit?0:d,e.restartLimit=!1,e.setLocation(C(C({
+}
+,t),{
+}
+,{
+latitude:c,longitude:u,speed:f,isOut:k,desc:"".concat(i," ").concat(e.isRuning?d:"s","_").concat(l),status:w,dis:d,lose:S}
+));
+case 3:return n.a(2)}
+}
+),n)}
+)))()}
+,updatePointsState:function(){
+var t=this,e=this.clocks.findIndex((function(t){
+return!t.pass}
+));
+this.clocks.forEach(function(){
+var n=w(y().m((function n(i,a){
+var o,r,c,l,f,d,p,h,m,g;
+return y().w((function(n){
+for(;
+;
+)switch(n.n){
+case 0:if(i.pass){
+n.n=8;
+break}
+if(!(i.disFrom>t.autoUpdateDis)){
+n.n=1;
+break}
+return n.a(2);
+case 1:if(!t.isDX){
+n.n=3;
+break}
+if(!(i.dis&&1e3*t.distance>=i.dis)){
+n.n=2;
+break}
+n.n=3;
+break;
+case 2:return t.wxInfo.push("实际距离 ".concat(i.address," ").concat(i.dis," ").concat(t.distance)),n.a(2);
+case 3:if(!t.isOffLine||-1==e){
+n.n=4;
+break}
+new Promise(function(){
+var e=w(y().m((function e(n,o){
+var r,s,c,l,f;
+return y().w((function(e){
+for(;
+;
+)switch(e.n){
+case 0:if(t.isCheckGround){
+e.n=2;
+break}
+return t.isCheckGround=!0,e.n=1,t.$api(u.getVenaPointInfo,{
+start_time:parseInt(t.startTime/1e3),game_id:t.areaCode,point_ids:t.point_ids}
+);
+case 1:r=e.v,t.updateDeviceOff(r.offlinePoints),s=r.list,c=setTimeout((function(){
+clearTimeout(c),t.isCheckGround=!1}
+),3e3),s.length&&(l=t.calcNeedIndex(),t.isDX?(f=s.filter((function(t){
+return t.point_id==i.id}
+)).length,f==l[a]&&t.setClocksState({
+id:i.id,clocksNum:t.clocksNum,writeIndex:a,query_data:{
+distance:t.distance,latitude:t.point.latitude,longitude:t.point.longitude,point_id:i.id,time:parseInt(Date.now()/1e3)}
+}
+)):s.forEach((function(e,n){
+t.clocks.forEach(function(){
+var n=w(y().m((function n(i,a){
+var o;
+return y().w((function(n){
+for(;
+;
+)switch(n.n){
+case 0:o=s.filter((function(t){
+return t.point_id==i.id}
+)).length,e.point_id!=i.id||o!=l[a]||i.pass||t.setClocksState({
+id:i.id,clocksNum:t.clocksNum,writeIndex:a,query_data:{
+distance:t.distance,latitude:t.point.latitude,longitude:t.point.longitude,point_id:i.id,time:parseInt(Date.now()/1e3)}
+}
+);
+case 1:return n.a(2)}
+}
+),n)}
+)));
+return function(t,e){
+return n.apply(this,arguments)}
+}
+())}
+)));
+case 2:return e.a(2)}
+}
+),e)}
+)));
+return function(t,n){
+return e.apply(this,arguments)}
+}
+()),n.n=8;
+break;
+case 4:if(!t.capture_type2||-1==e){
+n.n=7;
+break}
+if(o=i.pass?i.clocktime:parseInt(Date.now()/1e3),i.clocktime||t.setClocksState({
+i:a,clocktime:o}
+),t.isDX&&(r=i.dktime),A%3!=0){
+n.n=6;
+break}
+return n.n=5,t.handleClickIcon("ZHUAPAI",!1,"".concat((0,s.default)(Date.now()).format("mm:ss")," ").concat(t.isFreeType?0:1));
+case 5:c=n.v,t.wxInfo.push("".concat(0!=c.data.length?c.data.length:"")),l=i.id,f=(0,s.default)(1e3*o),c.data&&(m=c.data.filter((function(t){
+return t.point_id==l}
+)).filter((function(e){
+d=(0,s.default)(e.event_time,"YYYY-MM-DD HH:mm:ss"),p=d.diff(f,"second"),h=Math.abs(p)<=t.capture_config.capture_interval;
+var n=!0;
+if(t.startTime){
+var i=(0,s.default)(t.startTime);
+n=d.isAfter(i)}
+var a=!0;
+if(t.isDX&&r){
+var o=(0,s.default)(r);
+a=d.isAfter(o)}
+return h&&n&&a}
+)),p&&t.wxInfo.push("余 ".concat(p," ")),m.length>=1&&(t.setClocksState({
+i:a,clocktime:o}
+),t.setClocksState({
+id:i.id,clocksNum:t.clocksNum,query_data:{
+distance:t.distance,latitude:t.point.latitude,longitude:t.point.longit

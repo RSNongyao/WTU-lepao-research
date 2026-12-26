@@ -1,0 +1,329 @@
+ude,point_id:i.id,time:o}
+}
+)));
+case 6:n.n=8;
+break;
+case 7:t.intervalTime||(t.intervalTime=!0,g=setTimeout((function(){
+clearTimeout(g),t.intervalTime=!1}
+),5e3),t.setClocksState({
+id:i.id,clocksNum:t.clocksNum,query_data:{
+distance:t.distance,latitude:t.point.latitude,longitude:t.point.longitude,point_id:i.id,time:parseInt(Date.now()/1e3)}
+}
+));
+case 8:return n.a(2)}
+}
+),n)}
+)));
+return function(t,e){
+return n.apply(this,arguments)}
+}
+())}
+,endRecordStep:function(){
+var t=this;
+return w(y().m((function e(){
+return y().w((function(e){
+for(;
+;
+)switch(e.n){
+case 0:t.stepStop(),t.setMap({
+gyr:JSON.stringify(O),step_info:[].concat(S(t.step_info),[(0,p.calculateSteps)(O.map((function(t){
+return{
+x:t.ax,y:t.ay,z:t.az}
+}
+)),O.map((function(t){
+return{
+x:t.gx,y:t.gy,z:t.gz}
+}
+)),200)])}
+),O=[],x=0;
+case 1:return e.a(2)}
+}
+),e)}
+)))()}
+,listenerAcc:function(t){
+var e=(new Date).getTime();
+e-x>=60&&(x=e,O.push({
+t:e,ax:t.x,ay:t.y,az:t.z,gx:j,gy:U,gz:$}
+))}
+,listenerGyr:function(t){
+j=t.x,U=t.y,$=t.z}
+,copy:function(){
+var e=this;
+return w(y().m((function n(){
+return y().w((function(n){
+for(;
+;
+)switch(n.n){
+case 0:t.showModal({
+title:"".concat(O.length,"组 步数估算").concat(JSON.stringify(e.step_info))}
+);
+case 1:return n.a(2)}
+}
+),n)}
+)))()}
+,stepChange:function(){
+i.onAccelerometerChange(this.listenerAcc),i.onGyroscopeChange(this.listenerGyr)}
+,stepStart:function(){
+var t=this,e=new Promise((function(t,e){
+i.startAccelerometer({
+interval:"game",success:function(){
+t()}
+,fail:function(t){
+e(t)}
+}
+)}
+)),n=new Promise((function(t,e){
+i.startGyroscope({
+interval:"game",success:function(){
+t()}
+,fail:function(t){
+e(t)}
+}
+)}
+));
+Promise.all([e,n]).then((function(e){
+t.stepChange(),txt||t.setMap({
+step_info:[]}
+)}
+)).catch((function(e){
+t.$u.toast(e.errMsg)}
+))}
+,stepStop:function(){
+i.offAccelerometerChange(this.listenerAcc),i.stopAccelerometer(),i.offGyroscopeChange(this.listenerGyr),i.stopGyroscope()}
+,rendererror:function(){
+this.isViewError=!0}
+,needLog:function(){
+var t=new Date,e=new Date;
+return e.setHours(6),e.setMinutes(0),t>e}
+,beforeleave:function(){
+var t=this;
+this.isShow=!1,this.$nextTick((function(){
+t.pageShow?t.isShow=!0:t.handleBack()}
+))}
+,getrefreshCount:function(){
+var e=(0,s.default)().format("YYYY-MM-DD"),n=t.getStorageSync("countTime"),i=n?n.split("n")[0]:null,a=this.refreshClockCount;
+i?(0,s.default)(e).diff((0,s.default)(i),"days")>0?(t.setStorageSync("countTime","".concat(e,"n").concat(a)),this.realRefreshCount=a):this.realRefreshCount=n.split("n")[1]:(t.setStorageSync("countTime","".concat(e,"n").concat(a)),this.realRefreshCount=a)}
+,calcNeedIndex:function(){
+var t=this,e=[];
+return this.allClocks.forEach((function(n,i){
+var a=0;
+t.allClocks.forEach((function(t,e){
+n.id==t.id&&e<=i&&a++}
+)),e.push(a)}
+)),e}
+,showPassModal:function(){
+!this.isFreeType&&this.passRules.length&&(this.showPassSetting=!0)}
+,moveToLocation:function(){
+var t=this;
+this.mapCtx.moveToLocation(),this.mapCtx.getScale({
+success:function(e){
+t.scale=e.scale,t.$nextTick((function(){
+t.scale=16}
+))}
+}
+)}
+,getLocation:function(){
+var t=this;
+return w(y().m((function e(){
+var n,a,o,r;
+return y().w((function(e){
+for(;
+;
+)switch(e.n){
+case 0:return e.n=1,i.getLocation({
+type:"gcj02",altitude:!1,isHighAccuracy:!0}
+);
+case 1:if(n=e.v,a=g(n,2),o=a[0],r=a[1],!o){
+e.n=2;
+break}
+return t.$toast("获取位置失败，请开启位置"),N=null,e.a(2,null);
+case 2:N=C(C({
+}
+,r),{
+}
+,{
+latitude:parseFloat(r.latitude.toFixed(6)),longitude:parseFloat(r.longitude.toFixed(6))}
+),t.updateSetLocation(N);
+case 3:return e.a(2)}
+}
+),e)}
+)))()}
+,beforeHandleClickBtn:function(t){
+this.hideback=!0,this.handleClickBtn(t)}
+,handleClickBtn:(0,c.default)(function(){
+var e=w(y().m((function e(n){
+var i,a,o,r;
+return y().w((function(e){
+for(;
+;
+)switch(e.n){
+case 0:r=n,e.n="SETTING"===r?1:"START"===r?2:"RESTART"===r?5:6;
+break;
+case 1:return(0,d.openSettingLocation)(),e.a(3,13);
+case 2:return e.n=3,this.$api(u.getTimestampV278,{
+game_id:this.areaCode,point_ids:this.point_ids}
+);
+case 3:if(i=e.v,a=i.offlinePoints,o=void 0===a?[]:a,this.deviceOff=o,t.setStorageSync("deviceOff",JSON.stringify(o)),!this.deviceOff.length||this.isFreeType){
+e.n=4;
+break}
+return this.showOffDeviceTip=!0,this.showPassSetting=!0,e.a(2);
+case 4:return this.setRunTimestamp({
+key:"startTime"}
+),this.capture_type1&&this.handleClickIcon("ZHUAPAI",!1),this.startRun(),e.a(3,13);
+case 5:return this.restartLimit=!0,this.startRun(!1),e.a(3,13);
+case 6:if(1!==this.is_capture_zone){
+e.n=10;
+break}
+if(!this.capture_type2){
+e.n=8;
+break}
+return e.n=7,this.handleClickIcon("wgdk",!1);
+case 7:e.n=9;
+break;
+case 8:return e.n=9,this.handleClickIcon("ZHUAPAI",!1);
+case 9:if(!this.miss_num||!this.modal){
+e.n=10;
+break}
+return this.showRunTipsModal=!0,this.pauseRun(),e.a(2);
+case 10:if(!this.modal){
+e.n=11;
+break}
+return this.showRunTipsModal=!0,this.pauseRun(),e.a(2);
+case 11:this.isTeacher&&this.setType(1);
+case 12:return this.stopRun(),e.a(3,13);
+case 13:return e.a(2)}
+}
+),e,this)}
+)));
+return function(t){
+return e.apply(this,arguments)}
+}
+(),500),handleTouchstart:function(){
+var t=this;
+this.touchLimit>=3||(this.touching=!0,this.showAniCount=1,clearInterval(M),M=setInterval((function(){
+t.showAniCount--}
+),1e3))}
+,handleTouchend:function(){
+this.touching=!1,this.triggerTouchend()}
+,triggerTouchend:function(){
+this.showAniCount<=0&&(this.pauseRun(),i.vibrateShort()),M&&clearInterval(M)}
+,startRun:function(){
+var e=arguments,n=this;
+return w(y().m((function a(){
+var o,r,c,f;
+return y().w((function(a){
+for(;
+;
+)switch(a.n){
+case 0:if(o=!(e.length>0&&void 0!==e[0])||e[0],r=!n.isFreeType&&!n.clocks.length&&0!=n.pointNum,n.isStart){
+a.n=4;
+break}
+if(n.setMap({
+time:0,startStamp:0,baseTime:0,pause_sum:0,pauseStamp:0}
+),n.wxInfo=[],t.removeStorageSync("wxInfo"),n.wxInfo.push("开始跑步 ".concat((0,s.default)(Date.now()).format("YYYY-MM-DD HH:mm:ss"))),!r){
+a.n=1;
+break}
+return i.showToast({
+icon:"none",title:"跑区分配点失败，请切换跑区或刷新打卡点重试",duration:2500}
+),a.a(2);
+case 1:return a.n=2,n.$api(u.beforeRunV260);
+case 2:return c=a.v,f=c||{
+}
+,n.setMapConfig(f),a.n=3,n.startCountDown();
+case 3:n.setBtnState("2"),!n.isFreeType&&n.areaCode&&n.$api(u.getTimestampV278,{
+game_id:n.areaCode,point_ids:n.point_ids}
+).then((function(t){
+n.updateDeviceOff(t.offlinePoints)}
+)),a.n=5;
+break;
+case 4:n.wxInfo.push("继续 ".concat((0,s.default)(Date.now()).format("mm:ss"))),r&&(n.onlyOneAuto||(n.onlyOneAuto=!0,n.setClocks())),n.setBtnState("2");
+case 5:if(n.startListener(),!o){
+a.n=7;
+break}
+return a.n=6,(0,l.getStudentVenaPoint)({
+point_info:JSON.stringify(n.allClocks.map((function(t){
+return t.id}
+)))}
+);
+case 6:a.v;
+case 7:n.startTimer();
+case 8:return a.a(2)}
+}
+),a)}
+)))()}
+,pauseRun:function(){
+this.wxInfo.push("暂停 ".concat(this.checkGpsNum," ").concat((0,s.default)(Date.now()).format("mm:ss"))),1===this.is_capture_zone&&this.capture_type2&&this.handleClickIcon("wgdk",!1),this.setBtnState("3"),this.setPauseStamp(),this.clearTimer(),this.stepStop()}
+,stopRun:function(){
+var e=this;
+return w(y().m((function n(){
+var a,r,c,l,f;
+return y().w((function(n){
+for(;
+;
+)switch(n.n){
+case 0:if(e.isStart){
+n.n=1;
+break}
+return n.a(2);
+case 1:return a=!1,e.modal&&("本次跑步打卡次数不够，将不会关联成绩，确定结束吗"===e.modal.content&&(a=!0)),clearInterval(D),A=0,e.clearTimer(),e.stopListener(),N=null,r=e.beforePass,e.touchLimit=0,e.hideback=!1,e.runOff=!1,e.deviceOff=[],e.endNumDown=!0,t.removeStorageSync("runOff"),t.removeStorageSync("deviceOff"),e.wxInfo.push("结束跑步 ".concat((0,s.default)(Date.now()).format("YYYY-MM-DD HH:mm:ss"))),e.setRunTimestamp({
+key:"endTime"}
+),e.endRecordStep(),t.removeStorageSync("time100"),t.removeStorageSync("100Distance"),i.removeStorageSync("isStartNum"),e.checkGpsNum=0,e.isPause||e.setTime(),n.n=2,e.setStop();
+case 2:if(c=n.v,e.setBtnState("1"),!c){
+n.n=7;
+break}
+if(!a){
+n.n=6;
+break}
+return n.n=3,(0,o.createTxt)("".concat(e.uid," ").concat(JSON.stringify(e.wxInfo)));
+case 3:return l=n.v,n.n=4,e.uploadLog({
+filePath:l}
+);
+case 4:return f=n.v,t.removeStorageSync("wxInfo"),n.n=5,e.$api(u.app_log,{
+fileName:f}
+);
+case 5:n.v;
+case 6:r?e.toDetail({
+_id:c,auto:1,from_source:"runing"}
+):(e.uploadRecord(c),i.redirectTo({
+url:"/pages/run/index"}
+)),n.n=8;
+break;
+case 7:setTimeout((function(){
+e.handleBack()}
+),0),e.setClocks();
+case 8:return n.a(2)}
+}
+),n)}
+)))()}
+,startTimer:function(){
+var e=this,n=!(arguments.length>0&&void 0!==arguments[0])||arguments[0];
+this.stepStop(),this.stepStart(),this.clearTimer(),n&&this.runStampStart(),P=setInterval(w(y().m((function n(){
+var i,a;
+return y().w((function(n){
+for(;
+;
+)switch(n.n){
+case 0:if(e.setTime(),!/ios/.test(F)){
+n.n=1;
+break}
+if(!t.getStorageSync("gpsModal")){
+n.n=1;
+break}
+return t.showModal({
+title:"检测GPS位置权限关闭，请开启",showCancel:!1}
+),e.pauseRun(),n.a(2);
+case 1:if(0===e.minute3&&e.startTime&&1==e.is_capture_zone&&1==e.capture_type&&Date.now()-e.startTime>18e4&&(e.minute3=1),e.checkGps){
+n.n=4;
+break}
+if(e.checkGps=!0,i=t.getSystemSetting(),a=i.locationEnabled,e.checkGps=!1,0!=a){
+n.n=4;
+break}
+if(e.checkGpsNum++,!(e.checkGpsNum>=4)){
+n.n=2;
+break}
+return t.showModal({
+title:"检测频繁关闭定位权限，已结束跑步",showCancel:!1}
+),e.wxInfo.push("频繁关闭定位强制 ".concat((0,s.default)(Date.now()).format("HH:mm:ss"))),e.stopRun(),n.a(2);
+case 2:t.showModal({
+title:"检测GPS位置权限关闭，请开启",showCancel:!1}
+),e.wxInfo.push("检测关闭定位 ".concat(e.checkGpsNum," ").concat((0,s.default)(Date.now()).format("HH:mm:ss")));
